@@ -16,7 +16,11 @@ lesweek → kalenderweek komt uit `instellingen.json` (eerste schooldag, vakanti
 - `generator/engine.py` – tekenhulpjes, algemene opdrachttypen, controle (`validate`), antwoordweergave, bouwen per week.
 - `generator/groep3.py` … `groep8.py` – per groep: opdrachttypen (`TYPES`), jaarplan (`PLAN`) en uitleg (`INTRO`).
   - `PLAN`: 20 regels van 2 weken: `((van, tot), "thema", [focus-typen], [herhaling-typen])`.
-  - Elke strook = 10 opdrachten: 7 verdeeld over de focus-typen, 3 uit de herhaling (bij minder herhaling-typen meer focus).
+  - Elke strook = 2 rijen opdrachten. Groep 4–8: 10 opdrachten (7 focus, 3 herhaling). Groep 3: 8 opdrachten (6 focus,
+    2 herhaling), groot getekend met eigen tekenfuncties (`b_...` in `groep3.py`). Opmaak per groep staat in `GROEPEN`
+    in `bouw.py` (cols, herh, bw/bh = maat invulvakjes, num = lettergrootte).
+  - Groep 3 oefent vanaf lesweek 14 (week 50) **een blok later** dan de lijn: alleen wat in de methode al aangeboden is.
+    Geldt dit later ook voor andere groepen, dan daar hetzelfde doen (PLAN vanaf de volgende lesweek opschuiven).
   - Een opdrachttype is een functie `g(rng) -> Item`. Gebruik `sum_item` voor sommen (wordt automatisch nagerekend),
     `text_item` voor opdrachten met eenheden, of een eigen `Item(key, answer, draw, ...)`.
 - `generator/bouw.py` – bouwt PDF's, antwoordstroken (PNG) en de gegevens voor de site.

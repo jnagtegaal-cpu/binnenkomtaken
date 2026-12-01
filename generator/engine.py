@@ -13,7 +13,9 @@ from reportlab.lib.styles import ParagraphStyle
 W, H = A4
 STRIP_H = H / 5
 MX = 7 * mm
-CELL_W = (W - 2 * MX) / 5
+COLS = 5          # opdrachten per rij (2 rijen per strook); groep 3 gebruikt 4
+N_HERH = 3        # aantal herhalingsopdrachten per strook
+CELL_W = (W - 2 * MX) / COLS
 GREY = HexColor("#8c8c8c")
 LIGHT = HexColor("#d9d9d9")
 ACCENT = HexColor("#1f9bd7")
@@ -89,7 +91,9 @@ ANSCOL = HexColor("#13863b")
 
 # ------------------------------------------------------------------ teken-hulpjes
 
-def box(c, x, y, w=BW, h=BH, ans=True):
+def box(c, x, y, w=None, h=None, ans=True):
+    w = BW if w is None else w
+    h = BH if h is None else h
     c.setStrokeColor(black); c.setLineWidth(0.8)
     c.roundRect(x, y, w, h, 1.2 * mm, stroke=1, fill=0)
     if ans and ANS["on"]:
@@ -121,7 +125,8 @@ def answer_ring(c, cx, cy, w, h):
     c.restoreState()
 
 
-def text_with_boxes(c, x, y, parts, size=NUM):
+def text_with_boxes(c, x, y, parts, size=None):
+    size = NUM if size is None else size
     bw, gap = BW, 1.2 * mm
     while True:
         widths = [bw if p is None else WBW if p == WIDE else txt_w(c, p, FONT, size) for p in parts]
@@ -458,8 +463,9 @@ def plan_for(plan, week):
 
 def strip_items(rng, plan, types, week):
     _, focus, herh = plan_for(plan, week)
-    nh = min(3, len(herh))
-    nf = 10 - nh
+    n_items = 2 * COLS
+    nh = min(N_HERH, len(herh))
+    nf = n_items - nh
     tlist = [focus[i % len(focus)] for i in range(nf)]
     pool = herh[:]; rng.shuffle(pool)
     tlist += pool[:nh]
@@ -476,7 +482,7 @@ def strip_items(rng, plan, types, week):
         seen.add(it.key)
         validate(it, t)
         items.append(it)
-    if len(items) != 10:
+    if len(items) != n_items:
         PROBLEMS.append(f"week {week}: {len(items)} opdrachten")
     return items
 
@@ -499,7 +505,7 @@ def draw_strip(c, y0, week, day, group, title, items, answers=False):
     area_top, area_bot = top - 11 * mm, y0 + 4 * mm
     ch = (area_top - area_bot) / 2
     for i, it in enumerate(items):
-        r, col = divmod(i, 5)
+        r, col = divmod(i, COLS)
         x = MX + col * CELL_W
         y = area_top - (r + 1) * ch
         c.setFont(FONT, 6); c.setFillColor(GREY)
@@ -521,7 +527,7 @@ def draw_strip(c, y0, week, day, group, title, items, answers=False):
         else:
             it.draw(c, x, y, ch)
     c.setStrokeColor(LIGHT); c.setLineWidth(0.4)
-    for col in range(1, 5):
+    for col in range(1, COLS):
         xx = MX + col * CELL_W
         c.line(xx, area_bot + 1 * mm, xx, area_top - 1 * mm)
     c.line(MX, area_bot + ch, W - MX, area_bot + ch)

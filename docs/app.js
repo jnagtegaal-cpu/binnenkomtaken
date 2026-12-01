@@ -142,7 +142,7 @@ async function toonStart() {
   app.innerHTML = `
     <div class="paginakop">
       <h1>${h.bezig ? "Deze week" : "Volgende week"}: week ${h.week.kw}</h1>
-      <div class="sub">${hoofdletter(bereik(h.week))} · elke dag na de pauze tien sommen</div>
+      <div class="sub">${hoofdletter(bereik(h.week))} · elke dag na de pauze een strookje sommen</div>
     </div>
     ${vak ? `<p class="melding">Het is nu ${esc(vak.toLowerCase())}. Je ziet de eerste week na de vakantie.</p>` : ""}
     ${h.week.vrije_dagen ? `<p class="melding">Deze week vrij: ${vrijTekst(h.week)}. Er blijft een strookje over voor extra herhaling.</p>` : ""}

@@ -1,6 +1,6 @@
 # Binnenkomtaken rekenen
 
-Elke dag na de pauze een strookje met tien sommen, voor groep 3 t/m 8. De bladen sluiten aan bij de
+Elke dag na de pauze een strookje sommen voor groep 3 t/m 8 (groep 3: 8 opdrachten, groep 4 t/m 8: 10). De bladen sluiten aan bij de
 automatiseringslijn van het Rekenmuurtje, met extra herhaling (zoals rekenen tot 100 uit het hoofd en de tafels).
 
 **Site:** https://jnagtegaal-cpu.github.io/binnenkomtaken/

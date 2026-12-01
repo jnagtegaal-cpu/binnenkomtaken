@@ -33,8 +33,12 @@ sys.path.insert(0, HIER)
 
 import engine  # noqa: E402
 
+from reportlab.lib.units import mm as _mm
+
+STANDAARD = dict(cols=5, herh=3, bw=9 * _mm, bh=8 * _mm, num=15)
 GROEPEN = {
-    3: dict(maxv=100, minsize=11.5),
+    # groep 3: 8 opdrachten per strook (2 rijen van 4), groter getekend, 2 herhalingsopdrachten
+    3: dict(maxv=100, minsize=11.5, cols=4, herh=2, bw=11 * _mm, bh=10 * _mm, num=19),
     4: dict(maxv=100, minsize=11.5),
     5: dict(maxv=1000, minsize=11.5),
     6: dict(maxv=100000, minsize=10.5),
@@ -97,7 +101,7 @@ def maak_intro(intro, labels):
     import re
     def rep(m):
         a = int(m.group(2)); b = int(m.group(3)) if m.group(3) else None
-        tekst = ("week " if m.group(1) == "w" else "Week ") + (str(labels[a]) if b is None else f"{labels[a]}–{labels[b]}")
+        tekst = ("week " if m.group(1) == "w" else "Week ") + (str(labels[a]) if b is None else f"{labels[a]} t/m {labels[b]}")
         return tekst
     return re.sub(r"\{([wW]):(\d+)(?:-(\d+))?\}", rep, intro)
 
@@ -120,8 +124,19 @@ def laad_groep(g):
 
 
 def stel_in(g):
-    engine.MAXV[0] = GROEPEN[g]["maxv"]
-    engine.MINSIZE[0] = GROEPEN[g]["minsize"]
+    """Zet bereik en opmaak (aantal kolommen, maat van de vakjes, lettergrootte) voor groep g."""
+    cfg = {**STANDAARD, **GROEPEN[g]}
+    engine.MAXV[0] = cfg["maxv"]
+    engine.MINSIZE[0] = cfg["minsize"]
+    engine.COLS = cfg["cols"]; engine.N_HERH = cfg["herh"]
+    engine.CELL_W = (engine.W - 2 * engine.MX) / engine.COLS
+    engine.BW, engine.BH, engine.NUM = cfg["bw"], cfg["bh"], cfg["num"]
+    # groepsmodules hebben deze waarden bij het importeren overgenomen; houd ze gelijk
+    for naam, m in list(sys.modules.items()):
+        if naam.startswith("groep") and m is not None:
+            for k in ("CELL_W", "BW", "BH", "NUM", "COLS"):
+                if hasattr(m, k):
+                    setattr(m, k, getattr(engine, k))
 
 
 def controleer(groepen):

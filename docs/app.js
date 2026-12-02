@@ -148,7 +148,7 @@ async function toonStart() {
     ${h.week.vrije_dagen ? `<p class="melding">Deze week vrij: ${vrijTekst(h.week)}. Er blijft een strookje over voor extra herhaling.</p>` : ""}
     <section class="kaarten" aria-label="Binnenkomtaken per groep">${kaarten.join("")}</section>
     <section class="stappen">
-      <div><b>1</b><h3>Printen</h3><p>Download het werkblad van deze week en print één blad per leerling.</p></div>
+      <div><b>1</b><h3>Printen</h3><p>Download het werkblad van deze week en print één blad per leerling: A4, enkelzijdig, op ware grootte (100%).</p></div>
       <div><b>2</b><h3>Snijden</h3><p>Snijd langs de stippellijnen: vijf stroken, één per dag. Leg ze na de pauze klaar.</p></div>
       <div><b>3</b><h3>Nakijken</h3><p>Open <em>Digibord</em> en tik op een geel vakje om het antwoord te laten zien.</p></div>
     </section>`;

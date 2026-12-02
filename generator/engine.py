@@ -13,6 +13,8 @@ from reportlab.lib.styles import ParagraphStyle
 W, H = A4
 STRIP_H = H / 5
 MX = 7 * mm
+AREA_TOP = 10.5 * mm   # ruimte boven het raster (kop van de strook)
+AREA_BOT = 5.5 * mm    # ruimte onder het raster: houdt de onderste strook buiten de onprintbare rand (≥ 5 mm)
 COLS = 5          # opdrachten per rij (2 rijen per strook); groep 3 gebruikt 4
 N_HERH = 3        # aantal herhalingsopdrachten per strook
 CELL_W = (W - 2 * MX) / COLS
@@ -502,7 +504,7 @@ def draw_strip(c, y0, week, day, group, title, items, answers=False):
         c.drawString(W - MX - 52 * mm, top - 7.5 * mm, "Naam:")
         c.setLineWidth(0.5); c.setStrokeColor(GREY)
         c.line(W - MX - 42 * mm, top - 8 * mm, W - MX, top - 8 * mm)
-    area_top, area_bot = top - 11 * mm, y0 + 4 * mm
+    area_top, area_bot = top - AREA_TOP, y0 + AREA_BOT
     ch = (area_top - area_bot) / 2
     for i, it in enumerate(items):
         r, col = divmod(i, COLS)

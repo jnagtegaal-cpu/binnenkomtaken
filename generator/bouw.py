@@ -230,7 +230,7 @@ def schrijf_sitegegevens(groepen_alle, labels):
     from reportlab.lib.units import mm
     raster = {  # positie van het 2×5-raster binnen een strook (fracties van breedte/hoogte)
         "links": engine.MX / engine.W, "rechts": 1 - engine.MX / engine.W,
-        "boven": 11 * mm / engine.STRIP_H, "onder": 1 - 4 * mm / engine.STRIP_H,
+        "boven": engine.AREA_TOP / engine.STRIP_H, "onder": 1 - engine.AREA_BOT / engine.STRIP_H,
     }
     overzicht = []
     for g in groepen_alle:

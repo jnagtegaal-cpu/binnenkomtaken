@@ -164,12 +164,12 @@ def g_lijngrafiek8(rng):
         i = rng.randrange(5)
         if vals[i] % s == 0:
             vals[i] = vals[i] + s // 2 if vals[i] < smax else vals[i] - s // 2
-        q, ans, mark = f"{days[i]} =", vals[i], [i]
+        q, ans, mark = [f"{days[i]} ="], vals[i], [i]
     else:
         i, j = sorted(rng.sample(range(5), 2))
         if vals[i] == vals[j]:
             vals[j] = (vals[j] + s) % (smax + s // 2)
-        q, ans, mark = f"{days[i]}–{days[j]}: verschil", abs(vals[i] - vals[j]), [i, j]
+        q, ans, mark = ["verschil", f"{days[i]} en {days[j]}"], abs(vals[i] - vals[j]), [i, j]
     def d(c, x, y, ch):
         x0, y0, wch, hch = x + 6.5 * mm, y + 3.6 * mm, 17.5 * mm, ch - 6.6 * mm
         _chart_axes(c, x0, y0, wch, hch, smax, s)
@@ -180,10 +180,11 @@ def g_lijngrafiek8(rng):
         for k, (px, py) in enumerate(pts):
             c.setFillColor(RED if k in mark else ACCENT); c.circle(px, py, 0.65 * mm, stroke=0, fill=1)
             c.setFillColor(black); c.setFont(FONT, 4.8); c.drawCentredString(px, y0 - 2.5 * mm, days[k])
-        c.setFont(FONT, 7)
-        c.drawCentredString(x + 30.5 * mm, y + ch / 2 + 2 * mm, q)
-        box(c, x + 25 * mm, y + ch / 2 - 7.5 * mm, 11 * mm, BH)
-    return Item(("lg8", s, tuple(vals), q), ans, d)
+        c.setFont(FONT, 7.5); c.setFillColor(black)
+        for k, regel in enumerate(q):   # vraag rechts naast de grafiek, op één of twee korte regels
+            c.drawCentredString(x + 31.5 * mm, y + ch - (4.6 + 3.1 * k) * mm, regel)
+        box(c, x + 26 * mm, y + 1.2 * mm, 11 * mm, BH)
+    return Item(("lg8", s, tuple(vals), tuple(q)), ans, d)
 
 
 TYPES = {

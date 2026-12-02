@@ -35,6 +35,8 @@ lesweek → kalenderweek komt uit `instellingen.json` (eerste schooldag, vakanti
    andere weken dus niet. Wil Joep voor één week nieuwe getallen: hoog `versies` in `instellingen.json` op.
 3. **Altijd controleren:** `python generator/bouw.py --controle` moet voor alle groepen "in orde" geven (narekenen,
    bereik, opmaak, aantal antwoordvakjes). Bij problemen: oplossen, niet negeren.
+   Daarna `python generator/printcontrole.py` (na het bouwen): controleert alle komende bladen op de onprintbare
+   papierrand (5 mm), afstand tot de snijlijnen en inhoud die over de lijntjes tussen de vakjes loopt.
 4. **Altijd kijken:** render na een wijziging een paar pagina's (`pdftoppm -r 70 -png -f 1 -l 1 docs/groep5/week48.pdf /tmp/x`)
    en de bijbehorende antwoorden, en bekijk ze. Let op tekst die buiten vakjes valt en op onlogische sommen.
 5. Ontbrekende tekens: het standaardlettertype heeft geen ² en ³ en geen pijlen. Gebruik `draw_txt` (zet ² ³ goed)
